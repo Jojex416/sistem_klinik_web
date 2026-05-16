@@ -21,13 +21,13 @@ class ObatController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'kode_obat'  => 'required|unique:obats',
-            'nama_obat'  => 'required|string|max:100',
-            'kategori'   => 'required|string',
-            'satuan'     => 'required|string',
-            'stok'       => 'required|integer|min:0',
-            'harga_beli' => 'required|numeric',
-            'harga_jual' => 'required|numeric',
+            'kode_obat'    => 'required|unique:obats',
+            'nama_obat'    => 'required|string|max:100',
+            'kategori'     => 'required|string',
+            'satuan'       => 'required|string',
+            'stok'         => 'required|integer|min:0',
+            'harga_beli'   => 'required|numeric',
+            'harga_jual'   => 'required|numeric',
             'expired_date' => 'nullable|date',
         ]);
 
@@ -44,12 +44,12 @@ class ObatController extends Controller
     public function update(Request $request, Obat $obat)
     {
         $request->validate([
-            'nama_obat'  => 'required|string|max:100',
-            'kategori'   => 'required|string',
-            'satuan'     => 'required|string',
-            'stok'       => 'required|integer|min:0',
-            'harga_beli' => 'required|numeric',
-            'harga_jual' => 'required|numeric',
+            'nama_obat'    => 'required|string|max:100',
+            'kategori'     => 'required|string',
+            'satuan'       => 'required|string',
+            'stok'         => 'required|integer|min:0',
+            'harga_beli'   => 'required|numeric',
+            'harga_jual'   => 'required|numeric',
             'expired_date' => 'nullable|date',
         ]);
 

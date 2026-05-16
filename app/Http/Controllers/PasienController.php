@@ -21,12 +21,14 @@ class PasienController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'no_rm'         => 'required|unique:pasiens',
-            'nama'          => 'required|string|max:100',
-            'jenis_kelamin' => 'required|in:L,P',
-            'tanggal_lahir' => 'required|date',
-            'alamat'        => 'nullable|string',
-            'telepon'       => 'nullable|string|max:15',
+            'no_rm'          => 'required|unique:pasiens',
+            'nama'           => 'required|string|max:100',
+            'jenis_kelamin'  => 'required|in:L,P',
+            'tanggal_lahir'  => 'required|date',
+            'alamat'         => 'nullable|string',
+            'telepon'        => 'nullable|string|max:15',
+            'jenis_penyakit' => 'nullable|string|max:100',
+            'keluhan'        => 'nullable|string',
         ]);
 
         Pasien::create($request->all());
@@ -42,11 +44,13 @@ class PasienController extends Controller
     public function update(Request $request, Pasien $pasien)
     {
         $request->validate([
-            'nama'          => 'required|string|max:100',
-            'jenis_kelamin' => 'required|in:L,P',
-            'tanggal_lahir' => 'required|date',
-            'alamat'        => 'nullable|string',
-            'telepon'       => 'nullable|string|max:15',
+            'nama'           => 'required|string|max:100',
+            'jenis_kelamin'  => 'required|in:L,P',
+            'tanggal_lahir'  => 'required|date',
+            'alamat'         => 'nullable|string',
+            'telepon'        => 'nullable|string|max:15',
+            'jenis_penyakit' => 'nullable|string|max:100',
+            'keluhan'        => 'nullable|string',
         ]);
 
         $pasien->update($request->all());

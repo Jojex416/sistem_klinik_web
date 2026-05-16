@@ -10,39 +10,65 @@
         <form action="{{ route('pasien.store') }}" method="POST">
             @csrf
             <div class="mb-3">
-                <label class="form-label fw-semibold">No. Rekam Medis</label>
-                <input type="text" name="no_rm" class="form-control @error('no_rm') is-invalid @enderror"
+                <label class="form-label">No. Rekam Medis</label>
+                <input type="text" name="no_rm"
+                       class="form-control @error('no_rm') is-invalid @enderror"
                        value="{{ old('no_rm') }}" placeholder="Contoh: RM-001">
                 @error('no_rm')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div class="mb-3">
-                <label class="form-label fw-semibold">Nama Lengkap</label>
-                <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror"
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" name="nama"
+                       class="form-control @error('nama') is-invalid @enderror"
                        value="{{ old('nama') }}">
                 @error('nama')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Jenis Kelamin</label>
-                <select name="jenis_kelamin" class="form-select @error('jenis_kelamin') is-invalid @enderror">
-                    <option value="">-- Pilih --</option>
-                    <option value="L" {{ old('jenis_kelamin') == 'L' ? 'selected' : '' }}>Laki-laki</option>
-                    <option value="P" {{ old('jenis_kelamin') == 'P' ? 'selected' : '' }}>Perempuan</option>
-                </select>
-                @error('jenis_kelamin')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Jenis Kelamin</label>
+                    <select name="jenis_kelamin" class="form-select">
+                        <option value="">-- Pilih --</option>
+                        <option value="L" {{ old('jenis_kelamin') == 'L' ? 'selected' : '' }}>Laki-laki</option>
+                        <option value="P" {{ old('jenis_kelamin') == 'P' ? 'selected' : '' }}>Perempuan</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Tanggal Lahir</label>
+                    <input type="date" name="tanggal_lahir" class="form-control"
+                           value="{{ old('tanggal_lahir') }}">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Telepon</label>
+                    <input type="text" name="telepon" class="form-control"
+                           value="{{ old('telepon') }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Jenis Penyakit</label>
+                    <select name="jenis_penyakit" class="form-select">
+                        <option value="">-- Pilih Penyakit --</option>
+                        <option value="Demam">Demam</option>
+                        <option value="Hipertensi">Hipertensi</option>
+                        <option value="Diabetes">Diabetes</option>
+                        <option value="ISPA">ISPA</option>
+                        <option value="Diare">Diare</option>
+                        <option value="Maag">Maag</option>
+                        <option value="Asma">Asma</option>
+                        <option value="Typhoid">Typhoid</option>
+                        <option value="DBD">DBD</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
             </div>
             <div class="mb-3">
-                <label class="form-label fw-semibold">Tanggal Lahir</label>
-                <input type="date" name="tanggal_lahir" class="form-control @error('tanggal_lahir') is-invalid @enderror"
-                       value="{{ old('tanggal_lahir') }}">
-                @error('tanggal_lahir')<div class="invalid-feedback">{{ $message }}</div>@enderror
-            </div>
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Alamat</label>
+                <label class="form-label">Alamat</label>
                 <textarea name="alamat" class="form-control" rows="2">{{ old('alamat') }}</textarea>
             </div>
             <div class="mb-4">
-                <label class="form-label fw-semibold">Telepon</label>
-                <input type="text" name="telepon" class="form-control" value="{{ old('telepon') }}">
+                <label class="form-label">Keluhan Pasien</label>
+                <textarea name="keluhan" class="form-control" rows="3"
+                          placeholder="Tuliskan keluhan yang dirasakan pasien...">{{ old('keluhan') }}</textarea>
             </div>
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-primary">
